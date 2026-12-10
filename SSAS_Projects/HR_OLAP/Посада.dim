@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DimPosition</ID>
+  <Name>Посада</Name>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>HR_DW</DataSourceViewID>
+  </Source>
+  <Attributes>
+    <Attribute>
+      <ID>Position</ID>
+      <Name>Посада</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimPosition</TableID>
+            <ColumnID>PositionKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>100</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimPosition</TableID>
+          <ColumnID>PositionName</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Category</AttributeID>
+          <Name>Категорія</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>SalaryBand</AttributeID>
+          <Name>Діапазон окладу</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    <Attribute>
+      <ID>Category</ID>
+      <Name>Категорія</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimPosition</TableID>
+            <ColumnID>Category</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+    <Attribute>
+      <ID>SalaryBand</ID>
+      <Name>Діапазон окладу</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimPosition</TableID>
+            <ColumnID>SalaryBand</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>PositionCategories</ID>
+      <Name>Категорії посад</Name>
+      <Levels>
+        <Level>
+          <ID>Категорія</ID>
+          <Name>Категорія</Name>
+          <SourceAttributeID>Category</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Посада</ID>
+          <Name>Посада</Name>
+          <SourceAttributeID>Position</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

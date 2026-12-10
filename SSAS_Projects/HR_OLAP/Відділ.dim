@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DimDepartment</ID>
+  <Name>Відділ</Name>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>HR_DW</DataSourceViewID>
+  </Source>
+  <Attributes>
+    <Attribute>
+      <ID>Department</ID>
+      <Name>Відділ</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDepartment</TableID>
+            <ColumnID>DepartmentKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>150</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDepartment</TableID>
+          <ColumnID>DepartmentName</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Directorate</AttributeID>
+          <Name>Дирекція</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>DepartmentCity</AttributeID>
+          <Name>Місто відділу</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    <Attribute>
+      <ID>Directorate</ID>
+      <Name>Дирекція</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>150</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDepartment</TableID>
+            <ColumnID>DirectorateCode</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>150</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDepartment</TableID>
+          <ColumnID>DirectorateName</ColumnID>
+        </Source>
+      </NameColumn>
+    </Attribute>
+    <Attribute>
+      <ID>DepartmentCity</ID>
+      <Name>Місто відділу</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>60</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDepartment</TableID>
+            <ColumnID>City</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Structure</ID>
+      <Name>Структура</Name>
+      <Levels>
+        <Level>
+          <ID>Дирекція</ID>
+          <Name>Дирекція</Name>
+          <SourceAttributeID>Directorate</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Відділ</ID>
+          <Name>Відділ</Name>
+          <SourceAttributeID>Department</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

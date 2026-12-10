@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>HR_DW</ID>
+  <Name>HR_DW</Name>
+  <DataSourceID>HR_DW</DataSourceID>
+  <Schema>
+    <xs:schema id="HR_DW" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="HR_DW" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_DimDate" msprop:DbTableName="DimDate" msprop:FriendlyName="DimDate" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="FullDate" msprop:FriendlyName="FullDate" msprop:DbColumnName="FullDate" type="xs:dateTime" />
+                  <xs:element name="Year" msprop:FriendlyName="Year" msprop:DbColumnName="Year" type="xs:short" />
+                  <xs:element name="Quarter" msprop:FriendlyName="Quarter" msprop:DbColumnName="Quarter" type="xs:unsignedByte" />
+                  <xs:element name="QuarterName" msprop:FriendlyName="QuarterName" msprop:DbColumnName="QuarterName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="12" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Month" msprop:FriendlyName="Month" msprop:DbColumnName="Month" type="xs:unsignedByte" />
+                  <xs:element name="MonthName" msprop:FriendlyName="MonthName" msprop:DbColumnName="MonthName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="12" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearMonth" msprop:FriendlyName="YearMonth" msprop:DbColumnName="YearMonth">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="16" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DayOfMonth" msprop:FriendlyName="DayOfMonth" msprop:DbColumnName="DayOfMonth" type="xs:unsignedByte" />
+                  <xs:element name="DayOfWeek" msprop:FriendlyName="DayOfWeek" msprop:DbColumnName="DayOfWeek" type="xs:unsignedByte" />
+                  <xs:element name="DayName" msprop:FriendlyName="DayName" msprop:DbColumnName="DayName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="12" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="WeekOfYear" msprop:FriendlyName="WeekOfYear" msprop:DbColumnName="WeekOfYear" type="xs:unsignedByte" />
+                  <xs:element name="IsWeekend" msprop:FriendlyName="IsWeekend" msprop:DbColumnName="IsWeekend" type="xs:boolean" />
+                  <xs:element name="IsHoliday" msprop:FriendlyName="IsHoliday" msprop:DbColumnName="IsHoliday" type="xs:boolean" />
+                  <xs:element name="HolidayName" msprop:FriendlyName="HolidayName" msprop:DbColumnName="HolidayName" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IsWorkday" msprop:FriendlyName="IsWorkday" msprop:DbColumnName="IsWorkday" type="xs:boolean" />
+                  <xs:element name="DateLabel" msprop:FriendlyName="DateLabel" msprop:IsLogical="True" msprop:DbColumnName="DateLabel" msprop:ComputedColumnExpression="CONVERT(nchar(10), FullDate, 104)" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="YearLabel" msprop:FriendlyName="YearLabel" msprop:IsLogical="True" msprop:DbColumnName="YearLabel" msprop:ComputedColumnExpression="CAST([Year] AS nvarchar(4)) + N' рік'" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MonthLabel" msprop:FriendlyName="MonthLabel" msprop:IsLogical="True" msprop:DbColumnName="MonthLabel" msprop:ComputedColumnExpression="MonthName + N' ' + CAST([Year] AS nvarchar(4))" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DayTypeLabel" msprop:FriendlyName="DayTypeLabel" msprop:IsLogical="True" msprop:DbColumnName="DayTypeLabel" msprop:ComputedColumnExpression="CASE WHEN IsHoliday = 1 THEN N'Святковий' WHEN IsWeekend = 1 THEN N'Вихідний' ELSE N'Робочий' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimDepartment" msprop:DbTableName="DimDepartment" msprop:FriendlyName="DimDepartment" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DepartmentKey" msprop:FriendlyName="DepartmentKey" msprop:DbColumnName="DepartmentKey" type="xs:int" />
+                  <xs:element name="DepartmentID" msprop:FriendlyName="DepartmentID" msprop:DbColumnName="DepartmentID" type="xs:int" />
+                  <xs:element name="DepartmentCode" msprop:FriendlyName="DepartmentCode" msprop:DbColumnName="DepartmentCode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DepartmentName" msprop:FriendlyName="DepartmentName" msprop:DbColumnName="DepartmentName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DirectorateCode" msprop:FriendlyName="DirectorateCode" msprop:DbColumnName="DirectorateCode">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DirectorateName" msprop:FriendlyName="DirectorateName" msprop:DbColumnName="DirectorateName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="City" msprop:FriendlyName="City" msprop:DbColumnName="City">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="IsActive" msprop:FriendlyName="IsActive" msprop:DbColumnName="IsActive" type="xs:boolean" />
+                  <xs:element name="LoadDate" msprop:FriendlyName="LoadDate" msprop:DbColumnName="LoadDate" type="xs:dateTime" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimPosition" msprop:DbTableName="DimPosition" msprop:FriendlyName="DimPosition" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="PositionKey" msprop:FriendlyName="PositionKey" msprop:DbColumnName="PositionKey" type="xs:int" />
+                  <xs:element name="PositionID" msprop:FriendlyName="PositionID" msprop:DbColumnName="PositionID" type="xs:int" />
+                  <xs:element name="PositionName" msprop:FriendlyName="PositionName" msprop:DbColumnName="PositionName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Category" msprop:FriendlyName="Category" msprop:DbColumnName="Category">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MinSalary" msprop:FriendlyName="MinSalary" msprop:DbColumnName="MinSalary" type="xs:decimal" />
+                  <xs:element name="MaxSalary" msprop:FriendlyName="MaxSalary" msprop:DbColumnName="MaxSalary" type="xs:decimal" />
+                  <xs:element name="SalaryBand" msprop:FriendlyName="SalaryBand" msprop:DbColumnName="SalaryBand">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LoadDate" msprop:FriendlyName="LoadDate" msprop:DbColumnName="LoadDate" type="xs:dateTime" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimEmployee" msprop:DbTableName="DimEmployee" msprop:FriendlyName="DimEmployee" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="EmployeeKey" msprop:FriendlyName="EmployeeKey" msprop:DbColumnName="EmployeeKey" type="xs:int" />
+                  <xs:element name="EmployeeID" msprop:FriendlyName="EmployeeID" msprop:DbColumnName="EmployeeID" type="xs:int" />
+                  <xs:element name="PersonnelNumber" msprop:FriendlyName="PersonnelNumber" msprop:DbColumnName="PersonnelNumber">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="FullName" msprop:FriendlyName="FullName" msprop:DbColumnName="FullName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="160" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Gender" msprop:FriendlyName="Gender" msprop:DbColumnName="Gender">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="10" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="BirthDate" msprop:FriendlyName="BirthDate" msprop:DbColumnName="BirthDate" type="xs:dateTime" />
+                  <xs:element name="AgeGroup" msprop:FriendlyName="AgeGroup" msprop:DbColumnName="AgeGroup">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Phone" msprop:FriendlyName="Phone" msprop:DbColumnName="Phone" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Email" msprop:FriendlyName="Email" msprop:DbColumnName="Email" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="120" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="City" msprop:FriendlyName="City" msprop:DbColumnName="City">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="HireDate" msprop:FriendlyName="HireDate" msprop:DbColumnName="HireDate" type="xs:dateTime" />
+                  <xs:element name="TerminationDate" msprop:FriendlyName="TerminationDate" msprop:DbColumnName="TerminationDate" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="EmployeeStatus" msprop:FriendlyName="EmployeeStatus" msprop:DbColumnName="EmployeeStatus">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="ValidFrom" msprop:FriendlyName="ValidFrom" msprop:DbColumnName="ValidFrom" type="xs:dateTime" />
+                  <xs:element name="ValidTo" msprop:FriendlyName="ValidTo" msprop:DbColumnName="ValidTo" type="xs:dateTime" minOccurs="0" />
+                  <xs:element name="IsCurrent" msprop:FriendlyName="IsCurrent" msprop:DbColumnName="IsCurrent" type="xs:boolean" />
+                  <xs:element name="EmployeeLabel" msprop:FriendlyName="EmployeeLabel" msprop:IsLogical="True" msprop:DbColumnName="EmployeeLabel" msprop:ComputedColumnExpression="FullName + N' (' + PersonnelNumber + N')'" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="200" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="VersionLabel" msprop:FriendlyName="VersionLabel" msprop:IsLogical="True" msprop:DbColumnName="VersionLabel" msprop:ComputedColumnExpression="CASE WHEN IsCurrent = 1 THEN N'Поточна' ELSE N'Історична' END" minOccurs="0">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimVacationType" msprop:DbTableName="DimVacationType" msprop:FriendlyName="DimVacationType" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="VacationTypeKey" msprop:FriendlyName="VacationTypeKey" msprop:DbColumnName="VacationTypeKey" type="xs:int" />
+                  <xs:element name="VacationTypeID" msprop:FriendlyName="VacationTypeID" msprop:DbColumnName="VacationTypeID" type="xs:unsignedByte" />
+                  <xs:element name="TypeName" msprop:FriendlyName="TypeName" msprop:DbColumnName="TypeName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="60" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="PaidLabel" msprop:FriendlyName="PaidLabel" msprop:DbColumnName="PaidLabel">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MaxDaysPerYear" msprop:FriendlyName="MaxDaysPerYear" msprop:DbColumnName="MaxDaysPerYear" type="xs:short" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimTerminationReason" msprop:DbTableName="DimTerminationReason" msprop:FriendlyName="DimTerminationReason" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="TerminationReasonKey" msprop:FriendlyName="TerminationReasonKey" msprop:DbColumnName="TerminationReasonKey" type="xs:int" />
+                  <xs:element name="TerminationReasonID" msprop:FriendlyName="TerminationReasonID" msprop:DbColumnName="TerminationReasonID" type="xs:unsignedByte" />
+                  <xs:element name="ReasonName" msprop:FriendlyName="ReasonName" msprop:DbColumnName="ReasonName">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="80" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="VoluntaryLabel" msprop:FriendlyName="VoluntaryLabel" msprop:DbColumnName="VoluntaryLabel">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactPayroll" msprop:DbTableName="FactPayroll" msprop:FriendlyName="FactPayroll" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="AccrualID" msprop:FriendlyName="AccrualID" msprop:DbColumnName="AccrualID" type="xs:long" />
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="EmployeeKey" msprop:FriendlyName="EmployeeKey" msprop:DbColumnName="EmployeeKey" type="xs:int" />
+                  <xs:element name="DepartmentKey" msprop:FriendlyName="DepartmentKey" msprop:DbColumnName="DepartmentKey" type="xs:int" />
+                  <xs:element name="PositionKey" msprop:FriendlyName="PositionKey" msprop:DbColumnName="PositionKey" type="xs:int" />
+                  <xs:element name="WorkedDays" msprop:FriendlyName="WorkedDays" msprop:DbColumnName="WorkedDays" type="xs:unsignedByte" />
+                  <xs:element name="BaseAmount" msprop:FriendlyName="BaseAmount" msprop:DbColumnName="BaseAmount" type="xs:decimal" />
+                  <xs:element name="BonusAmount" msprop:FriendlyName="BonusAmount" msprop:DbColumnName="BonusAmount" type="xs:decimal" />
+                  <xs:element name="GrossAmount" msprop:FriendlyName="GrossAmount" msprop:DbColumnName="GrossAmount" type="xs:decimal" />
+                  <xs:element name="HasBonus" msprop:FriendlyName="HasBonus" msprop:DbColumnName="HasBonus" type="xs:boolean" />
+                  <xs:element name="LoadLogID" msprop:FriendlyName="LoadLogID" msprop:DbColumnName="LoadLogID" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactVacation" msprop:DbTableName="FactVacation" msprop:FriendlyName="FactVacation" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="VacationID" msprop:FriendlyName="VacationID" msprop:DbColumnName="VacationID" type="xs:int" />
+                  <xs:element name="StartDateKey" msprop:FriendlyName="StartDateKey" msprop:DbColumnName="StartDateKey" type="xs:int" />
+                  <xs:element name="EndDateKey" msprop:FriendlyName="EndDateKey" msprop:DbColumnName="EndDateKey" type="xs:int" />
+                  <xs:element name="EmployeeKey" msprop:FriendlyName="EmployeeKey" msprop:DbColumnName="EmployeeKey" type="xs:int" />
+                  <xs:element name="DepartmentKey" msprop:FriendlyName="DepartmentKey" msprop:DbColumnName="DepartmentKey" type="xs:int" />
+                  <xs:element name="PositionKey" msprop:FriendlyName="PositionKey" msprop:DbColumnName="PositionKey" type="xs:int" />
+                  <xs:element name="VacationTypeKey" msprop:FriendlyName="VacationTypeKey" msprop:DbColumnName="VacationTypeKey" type="xs:int" />
+                  <xs:element name="VacationStatus" msprop:FriendlyName="VacationStatus" msprop:DbColumnName="VacationStatus">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="15" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DaysCount" msprop:FriendlyName="DaysCount" msprop:DbColumnName="DaysCount" type="xs:short" />
+                  <xs:element name="LeadDays" msprop:FriendlyName="LeadDays" msprop:DbColumnName="LeadDays" type="xs:short" />
+                  <xs:element name="LoadLogID" msprop:FriendlyName="LoadLogID" msprop:DbColumnName="LoadLogID" type="xs:int" />
+                  <xs:element name="PaidDays" msprop:FriendlyName="PaidDays" msprop:IsLogical="True" msprop:DbColumnName="PaidDays" msprop:ComputedColumnExpression="CASE WHEN VacationTypeKey = 4 THEN 0 ELSE DaysCount END" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactEmployeeMovement" msprop:DbTableName="FactEmployeeMovement" msprop:FriendlyName="FactEmployeeMovement" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MovementKey" msprop:FriendlyName="MovementKey" msprop:DbColumnName="MovementKey" type="xs:long" />
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="EmployeeKey" msprop:FriendlyName="EmployeeKey" msprop:DbColumnName="EmployeeKey" type="xs:int" />
+                  <xs:element name="DepartmentKey" msprop:FriendlyName="DepartmentKey" msprop:DbColumnName="DepartmentKey" type="xs:int" />
+                  <xs:element name="PositionKey" msprop:FriendlyName="PositionKey" msprop:DbColumnName="PositionKey" type="xs:int" />
+                  <xs:element name="TerminationReasonKey" msprop:FriendlyName="TerminationReasonKey" msprop:DbColumnName="TerminationReasonKey" type="xs:int" />
+                  <xs:element name="MovementType" msprop:FriendlyName="MovementType" msprop:DbColumnName="MovementType">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="HeadcountChange" msprop:FriendlyName="HeadcountChange" msprop:DbColumnName="HeadcountChange" type="xs:short" />
+                  <xs:element name="Salary" msprop:FriendlyName="Salary" msprop:DbColumnName="Salary" type="xs:decimal" />
+                  <xs:element name="SalaryChange" msprop:FriendlyName="SalaryChange" msprop:DbColumnName="SalaryChange" type="xs:decimal" />
+                  <xs:element name="LoadLogID" msprop:FriendlyName="LoadLogID" msprop:DbColumnName="LoadLogID" type="xs:int" />
+                  <xs:element name="HireCount" msprop:FriendlyName="HireCount" msprop:IsLogical="True" msprop:DbColumnName="HireCount" msprop:ComputedColumnExpression="CASE WHEN MovementType = N'Прийом' THEN 1 ELSE 0 END" type="xs:int" minOccurs="0" />
+                  <xs:element name="TerminationCount" msprop:FriendlyName="TerminationCount" msprop:IsLogical="True" msprop:DbColumnName="TerminationCount" msprop:ComputedColumnExpression="CASE WHEN MovementType = N'Звільнення' THEN 1 ELSE 0 END" type="xs:int" minOccurs="0" />
+                  <xs:element name="CareerMoveCount" msprop:FriendlyName="CareerMoveCount" msprop:IsLogical="True" msprop:DbColumnName="CareerMoveCount" msprop:ComputedColumnExpression="CASE WHEN MovementType IN (N'Підвищення', N'Переведення') THEN 1 ELSE 0 END" type="xs:int" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimDate" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimDepartment_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimDepartment" />
+          <xs:field xpath="DepartmentKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimPosition_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimPosition" />
+          <xs:field xpath="PositionKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimEmployee_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimEmployee" />
+          <xs:field xpath="EmployeeKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimVacationType_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimVacationType" />
+          <xs:field xpath="VacationTypeKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimTerminationReason_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimTerminationReason" />
+          <xs:field xpath="TerminationReasonKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactPayroll_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactPayroll" />
+          <xs:field xpath="AccrualID" />
+        </xs:unique>
+        <xs:unique name="dbo_FactVacation_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactVacation" />
+          <xs:field xpath="VacationID" />
+        </xs:unique>
+        <xs:unique name="dbo_FactEmployeeMovement_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactEmployeeMovement" />
+          <xs:field xpath="MovementKey" />
+        </xs:unique>
+      </xs:element>
+      <xs:annotation>
+        <xs:appinfo>
+          <msdata:Relationship name="dbo_FactPayroll_DateKey_dbo_DimDate" msdata:parent="dbo_DimDate" msdata:child="dbo_FactPayroll" msdata:parentkey="DateKey" msdata:childkey="DateKey" />
+          <msdata:Relationship name="dbo_FactPayroll_EmployeeKey_dbo_DimEmployee" msdata:parent="dbo_DimEmployee" msdata:child="dbo_FactPayroll" msdata:parentkey="EmployeeKey" msdata:childkey="EmployeeKey" />
+          <msdata:Relationship name="dbo_FactPayroll_DepartmentKey_dbo_DimDepartment" msdata:parent="dbo_DimDepartment" msdata:child="dbo_FactPayroll" msdata:parentkey="DepartmentKey" msdata:childkey="DepartmentKey" />
+          <msdata:Relationship name="dbo_FactPayroll_PositionKey_dbo_DimPosition" msdata:parent="dbo_DimPosition" msdata:child="dbo_FactPayroll" msdata:parentkey="PositionKey" msdata:childkey="PositionKey" />
+          <msdata:Relationship name="dbo_FactVacation_StartDateKey_dbo_DimDate" msdata:parent="dbo_DimDate" msdata:child="dbo_FactVacation" msdata:parentkey="DateKey" msdata:childkey="StartDateKey" />
+          <msdata:Relationship name="dbo_FactVacation_EmployeeKey_dbo_DimEmployee" msdata:parent="dbo_DimEmployee" msdata:child="dbo_FactVacation" msdata:parentkey="EmployeeKey" msdata:childkey="EmployeeKey" />
+          <msdata:Relationship name="dbo_FactVacation_DepartmentKey_dbo_DimDepartment" msdata:parent="dbo_DimDepartment" msdata:child="dbo_FactVacation" msdata:parentkey="DepartmentKey" msdata:childkey="DepartmentKey" />
+          <msdata:Relationship name="dbo_FactVacation_PositionKey_dbo_DimPosition" msdata:parent="dbo_DimPosition" msdata:child="dbo_FactVacation" msdata:parentkey="PositionKey" msdata:childkey="PositionKey" />
+          <msdata:Relationship name="dbo_FactVacation_VacationTypeKey_dbo_DimVacationType" msdata:parent="dbo_DimVacationType" msdata:child="dbo_FactVacation" msdata:parentkey="VacationTypeKey" msdata:childkey="VacationTypeKey" />
+          <msdata:Relationship name="dbo_FactEmployeeMovement_DateKey_dbo_DimDate" msdata:parent="dbo_DimDate" msdata:child="dbo_FactEmployeeMovement" msdata:parentkey="DateKey" msdata:childkey="DateKey" />
+          <msdata:Relationship name="dbo_FactEmployeeMovement_EmployeeKey_dbo_DimEmployee" msdata:parent="dbo_DimEmployee" msdata:child="dbo_FactEmployeeMovement" msdata:parentkey="EmployeeKey" msdata:childkey="EmployeeKey" />
+          <msdata:Relationship name="dbo_FactEmployeeMovement_DepartmentKey_dbo_DimDepartment" msdata:parent="dbo_DimDepartment" msdata:child="dbo_FactEmployeeMovement" msdata:parentkey="DepartmentKey" msdata:childkey="DepartmentKey" />
+          <msdata:Relationship name="dbo_FactEmployeeMovement_PositionKey_dbo_DimPosition" msdata:parent="dbo_DimPosition" msdata:child="dbo_FactEmployeeMovement" msdata:parentkey="PositionKey" msdata:childkey="PositionKey" />
+          <msdata:Relationship name="dbo_FactEmployeeMovement_TerminationReasonKey_dbo_DimTerminationReason" msdata:parent="dbo_DimTerminationReason" msdata:child="dbo_FactEmployeeMovement" msdata:parentkey="TerminationReasonKey" msdata:childkey="TerminationReasonKey" />
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:schema>
+    <HR_DW xmlns="" />
+  </Schema>
+</DataSourceView>

@@ -1,0 +1,7 @@
+﻿# Службові файли Visual Studio / SSRS (створюються під час перегляду звітів)
+bin/
+obj/
+*.rdl.data
+*.rptproj.rsuser
+*.dwproj.user
+.vs/

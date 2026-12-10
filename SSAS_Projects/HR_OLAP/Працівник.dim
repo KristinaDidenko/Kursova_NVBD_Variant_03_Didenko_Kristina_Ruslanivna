@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DimEmployee</ID>
+  <Name>Працівник</Name>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>HR_DW</DataSourceViewID>
+  </Source>
+  <Attributes>
+    <Attribute>
+      <ID>Employee</ID>
+      <Name>Працівник</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimEmployee</TableID>
+            <ColumnID>EmployeeKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>200</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimEmployee</TableID>
+          <ColumnID>EmployeeLabel</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Gender</AttributeID>
+          <Name>Стать</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>AgeGroup</AttributeID>
+          <Name>Вікова група</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>City</AttributeID>
+          <Name>Місто проживання</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Status</AttributeID>
+          <Name>Статус</Name>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Version</AttributeID>
+          <Name>Версія запису</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    <Attribute>
+      <ID>Gender</ID>
+      <Name>Стать</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>10</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimEmployee</TableID>
+            <ColumnID>Gender</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+    <Attribute>
+      <ID>AgeGroup</ID>
+      <Name>Вікова група</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimEmployee</TableID>
+            <ColumnID>AgeGroup</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+    <Attribute>
+      <ID>City</ID>
+      <Name>Місто проживання</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>60</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimEmployee</TableID>
+            <ColumnID>City</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+    <Attribute>
+      <ID>Status</ID>
+      <Name>Статус</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimEmployee</TableID>
+            <ColumnID>EmployeeStatus</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+    <Attribute>
+      <ID>Version</ID>
+      <Name>Версія запису</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimEmployee</TableID>
+            <ColumnID>VersionLabel</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Demography</ID>
+      <Name>Демографія</Name>
+      <Levels>
+        <Level>
+          <ID>Стать</ID>
+          <Name>Стать</Name>
+          <SourceAttributeID>Gender</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Вікова група</ID>
+          <Name>Вікова група</Name>
+          <SourceAttributeID>AgeGroup</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+    <Hierarchy>
+      <ID>Geography</ID>
+      <Name>Географія</Name>
+      <Levels>
+        <Level>
+          <ID>Місто</ID>
+          <Name>Місто</Name>
+          <SourceAttributeID>City</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Працівник</ID>
+          <Name>Працівник</Name>
+          <SourceAttributeID>Employee</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

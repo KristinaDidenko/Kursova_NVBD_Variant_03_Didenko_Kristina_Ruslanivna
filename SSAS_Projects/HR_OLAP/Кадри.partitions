@@ -1,0 +1,226 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>HR</ID>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Payroll</ID>
+      <Partitions>
+        <Partition>
+          <ID>Payroll_2006_2012</ID>
+          <Name>Нарахування 2006–2012</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>HR_DW</DataSourceID>
+            <QueryDefinition>SELECT AccrualID, DateKey, EmployeeKey, DepartmentKey, PositionKey, WorkedDays, BaseAmount, BonusAmount, GrossAmount, HasBonus, LoadLogID FROM dbo.FactPayroll WHERE DateKey BETWEEN 20060101 AND 20121231</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <AggregationDesignID>AggPayroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2013_2018</ID>
+          <Name>Нарахування 2013–2018</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>HR_DW</DataSourceID>
+            <QueryDefinition>SELECT AccrualID, DateKey, EmployeeKey, DepartmentKey, PositionKey, WorkedDays, BaseAmount, BonusAmount, GrossAmount, HasBonus, LoadLogID FROM dbo.FactPayroll WHERE DateKey BETWEEN 20130101 AND 20181231</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <AggregationDesignID>AggPayroll</AggregationDesignID>
+        </Partition>
+        <Partition>
+          <ID>Payroll_2019_2026</ID>
+          <Name>Нарахування 2019–2026</Name>
+          <Source xsi:type="QueryBinding">
+            <DataSourceID>HR_DW</DataSourceID>
+            <QueryDefinition>SELECT AccrualID, DateKey, EmployeeKey, DepartmentKey, PositionKey, WorkedDays, BaseAmount, BonusAmount, GrossAmount, HasBonus, LoadLogID FROM dbo.FactPayroll WHERE DateKey BETWEEN 20190101 AND 20261231</QueryDefinition>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <AggregationDesignID>AggPayroll</AggregationDesignID>
+        </Partition>
+      </Partitions>
+      <AggregationDesigns>
+        <AggregationDesign>
+          <ID>AggPayroll</ID>
+          <Name>Агрегації ФОП</Name>
+          <Dimensions>
+            <Dimension>
+              <CubeDimensionID>DimDate</CubeDimensionID>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimEmployee</CubeDimensionID>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimDepartment</CubeDimensionID>
+            </Dimension>
+            <Dimension>
+              <CubeDimensionID>DimPosition</CubeDimensionID>
+            </Dimension>
+          </Dimensions>
+          <Aggregations>
+            <Aggregation>
+              <ID>Agg0</ID>
+              <Name>Рік × Дирекція</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Directorate</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Agg1</ID>
+              <Name>Місяць × Відділ</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Month</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Department</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Agg2</ID>
+              <Name>Рік × Категорія посади</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Year</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Category</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+            <Aggregation>
+              <ID>Agg3</ID>
+              <Name>Квартал × Стать × Вікова група</Name>
+              <Dimensions>
+                <Dimension>
+                  <CubeDimensionID>DimDate</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Quarter</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimEmployee</CubeDimensionID>
+                  <Attributes>
+                    <Attribute>
+                      <AttributeID>Gender</AttributeID>
+                    </Attribute>
+                    <Attribute>
+                      <AttributeID>AgeGroup</AttributeID>
+                    </Attribute>
+                  </Attributes>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimDepartment</CubeDimensionID>
+                </Dimension>
+                <Dimension>
+                  <CubeDimensionID>DimPosition</CubeDimensionID>
+                </Dimension>
+              </Dimensions>
+            </Aggregation>
+          </Aggregations>
+        </AggregationDesign>
+      </AggregationDesigns>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>PayrollEmployees</ID>
+      <Partitions>
+        <Partition>
+          <ID>PayrollEmployees</ID>
+          <Name>Працівники з нарахуваннями</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>HR_DW</DataSourceViewID>
+            <TableID>dbo_FactPayroll</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Vacation</ID>
+      <Partitions>
+        <Partition>
+          <ID>Vacation</ID>
+          <Name>Відпустки</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>HR_DW</DataSourceViewID>
+            <TableID>dbo_FactVacation</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Movement</ID>
+      <Partitions>
+        <Partition>
+          <ID>Movement</ID>
+          <Name>Рух персоналу</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>HR_DW</DataSourceViewID>
+            <TableID>dbo_FactEmployeeMovement</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+        </Partition>
+      </Partitions>
+    </MeasureGroup>
+  </MeasureGroups>
+</Cube>

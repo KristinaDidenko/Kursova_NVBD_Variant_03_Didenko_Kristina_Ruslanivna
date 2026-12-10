@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DimTerminationReason</ID>
+  <Name>Причина звільнення</Name>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>HR_DW</DataSourceViewID>
+  </Source>
+  <Attributes>
+    <Attribute>
+      <ID>Reason</ID>
+      <Name>Причина</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimTerminationReason</TableID>
+            <ColumnID>TerminationReasonKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>100</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimTerminationReason</TableID>
+          <ColumnID>ReasonName</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Initiative</AttributeID>
+          <Name>Ініціатива</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+    </Attribute>
+    <Attribute>
+      <ID>Initiative</ID>
+      <Name>Ініціатива</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>40</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimTerminationReason</TableID>
+            <ColumnID>VoluntaryLabel</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Reasons</ID>
+      <Name>Причини</Name>
+      <Levels>
+        <Level>
+          <ID>Ініціатива</ID>
+          <Name>Ініціатива</Name>
+          <SourceAttributeID>Initiative</SourceAttributeID>
+        </Level>
+        <Level>
+          <ID>Причина</ID>
+          <Name>Причина</Name>
+          <SourceAttributeID>Reason</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+</Dimension>

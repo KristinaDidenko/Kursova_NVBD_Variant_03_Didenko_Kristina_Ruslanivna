@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DataSource xsi:type="RelationalDataSource" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>HR_DW</ID>
+  <Name>HR_DW</Name>
+  <ConnectionString>Provider=MSOLEDBSQL.1;Data Source=.\LOCALHOST;Initial Catalog=HR_DW;Integrated Security=SSPI;Use Encryption for Data=False</ConnectionString>
+  <ImpersonationInfo>
+    <ImpersonationMode>ImpersonateServiceAccount</ImpersonationMode>
+  </ImpersonationInfo>
+  <Timeout>PT0S</Timeout>
+</DataSource>

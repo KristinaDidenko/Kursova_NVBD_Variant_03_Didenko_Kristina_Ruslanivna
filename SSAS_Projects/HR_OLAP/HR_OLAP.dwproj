@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <ProductVersion>16.0.21152.0</ProductVersion>
+  <SchemaVersion>9.0.2.10</SchemaVersion>
+  <Database>
+    <Name>HR_OLAP.database</Name>
+    <FullPath>HR_OLAP.database</FullPath>
+  </Database>
+  <Cubes>
+    <ProjectItem>
+      <Name>Кадри.cube</Name>
+      <FullPath>Кадри.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>Кадри.partitions</Name>
+          <FullPath>Кадри.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Дата.dim</Name>
+      <FullPath>Дата.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Відділ.dim</Name>
+      <FullPath>Відділ.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Посада.dim</Name>
+      <FullPath>Посада.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Працівник.dim</Name>
+      <FullPath>Працівник.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Тип відпустки.dim</Name>
+      <FullPath>Тип відпустки.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Причина звільнення.dim</Name>
+      <FullPath>Причина звільнення.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <DataSources>
+    <ProjectItem>
+      <Name>HR_DW.ds</Name>
+      <FullPath>HR_DW.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>HR_DW.dsv</Name>
+      <FullPath>HR_DW.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <ConnectionMappings>
+          <ConfigurationSetting>
+            <Id>HR_DW</Id>
+            <Name>HR_DW</Name>
+            <Value xsi:type="xsd:string">Provider=MSOLEDBSQL.1;Data Source=.\LOCALHOST;Initial Catalog=HR_DW;Integrated Security=SSPI;Use Encryption for Data=False</Value>
+          </ConfigurationSetting>
+        </ConnectionMappings>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

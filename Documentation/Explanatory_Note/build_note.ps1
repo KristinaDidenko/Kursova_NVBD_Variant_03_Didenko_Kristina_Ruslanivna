@@ -118,9 +118,9 @@ function Add-Code([string[]]$lines) {
 
 function Add-Table([string[]]$rows, [string]$caption) {
     $script:tabN++
-    $num = if ($chapter) { "$chapter.$script:tabN" } else { "$script:tabN" }
+    $num = "$script:tabN"
     if ($caption) {
-        [void]$body.Append((Para (Run "Таблиця $num – $caption") '<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/>'))
+        [void]$body.Append((Para (Run "Таблиця $num. $caption") '<w:keepNext/><w:spacing w:before="200" w:after="80" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="left"/>'))
         $script:estLines += 2
     }
     $cells = @()
@@ -185,8 +185,8 @@ function Add-Image([string]$alt, [string]$rel) {
     [void]$body.Append((Para $d '<w:keepNext/><w:spacing w:before="120" w:after="60" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>'))
     if ($alt.StartsWith("~")) { $script:estLines += ($hc + 0.8) / 0.852; return }
     $script:figN++
-    $num = if ($chapter) { "$chapter.$script:figN" } else { "$script:figN" }
-    [void]$body.Append((Para (Run "Рисунок $num – $alt") '<w:spacing w:before="0" w:after="200" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>'))
+    $num = "$script:figN"
+    [void]$body.Append((Para (Run "Рисунок $num. $alt") '<w:spacing w:before="0" w:after="200" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>'))
     $script:estLines += ($hc + 1.6) / 0.852
 }
 
@@ -267,7 +267,7 @@ while ($i -lt $all.Count) {
         $lvl = $Matches[1].Length; $txt = $Matches[2]
         if ($lvl -eq 1) {
             if ($txt -match '^(\d+) ') { $chapter = $Matches[1] } else { $chapter = $null }
-            $figN = 0; $tabN = 0; $script:figN = 0; $script:tabN = 0
+            
         }
         $sp = if ($lvl -eq 1) { '<w:spacing w:before="0" w:after="240" w:line="360" w:lineRule="auto"/>' } else { '<w:spacing w:before="240" w:after="120" w:line="360" w:lineRule="auto"/>' }
         [void]$body.Append((Para (Run $txt $true) "<w:keepNext/>$sp" "Heading$lvl"))
@@ -294,7 +294,7 @@ $styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmln
  '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/><w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="uk-UA" w:eastAsia="uk-UA" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
  '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
  '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:jc w:val="center"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:bCs/><w:caps/></w:rPr></w:style>' +
- '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:ind w:firstLine="709"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr><w:b/><w:bCs/></w:rPr></w:style>' +
+ '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:ind w:firstLine="709"/><w:jc w:val="left"/><w:outlineLvl w:val="1"/></w:pPr><w:rPr></w:rPr></w:style>' +
  '<w:style w:type="paragraph" w:styleId="Heading3"><w:name w:val="heading 3"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:ind w:firstLine="709"/><w:jc w:val="left"/><w:outlineLvl w:val="2"/></w:pPr><w:rPr><w:b/><w:bCs/><w:i/></w:rPr></w:style>' +
  '</w:styles>'
 

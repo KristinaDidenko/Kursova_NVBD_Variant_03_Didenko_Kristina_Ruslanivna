@@ -10,6 +10,7 @@
       <ID>Reason</ID>
       <Name>Причина</Name>
       <Usage>Key</Usage>
+      <EstimatedCount>12</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>Integer</DataType>
@@ -37,6 +38,7 @@
     <Attribute>
       <ID>Initiative</ID>
       <Name>Ініціатива</Name>
+      <EstimatedCount>12</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>

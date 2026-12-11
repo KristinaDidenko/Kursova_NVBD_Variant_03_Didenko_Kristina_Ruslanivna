@@ -194,18 +194,18 @@ $titleXml = {
         Para (Run $t $b $false $sz) "<w:spacing w:before=`"$before`" w:after=`"$after`" w:line=`"276`" w:lineRule=`"auto`"/><w:ind w:firstLine=`"0`"/><w:jc w:val=`"center`"/>"
     }
     $x = ''
-    $x += C 'МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ' 28 $true 120
-    $x += C '_Назва закладу вищої освіти_' 28 $false 120
-    $x += C 'Кафедра _______________________' 28 $false 1800
-    $x += C 'КУРСОВА РОБОТА' 36 $true 120
-    $x += C 'з дисципліни «Надвеликі бази даних»' 28 $false 360
-    $x += C 'на тему:' 28 $false 60
-    $x += C '«Система обліку кадрів (варіант 7): проєктування бази даних, ETL, OLAP-куб і звітність на платформі Microsoft SQL Server»' 28 $true 1800
+    $x += C 'МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ' 28 $false 120
+    $x += C 'НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ «ЛЬВІВСЬКА ПОЛІТЕХНІКА»' 28 $false 2400
+    $x += C 'З В І Т' 28 $false 240
+    $x += C 'Курсової роботи' 28 $false 240
+    $x += C 'з дисципліни: «Надвеликі бази даних»' 28 $false 240
+    $x += C 'на тему: «Розробка інтелектуальної системи аналізу даних для предметної області "Облік кадрів"»' 28 $false 240
+    $x += C 'Варіант № 7' 28 $false 1200
     $x += Para (Run 'Виконала: студентка групи ________' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += Para (Run '_ПІБ студента_' $false $false 28) '<w:spacing w:before="0" w:after="240" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
-    $x += Para (Run 'Керівник: _______________________' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
-    $x += Para (Run '(посада, науковий ступінь, ПІБ)' $false $false 24) '<w:spacing w:before="0" w:after="1500" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
-    $x += C '2026' 28 $false 0
+    $x += Para (Run 'Перевірив: доцент кафедри прикладної математики' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
+    $x += Para (Run 'Любінський Б. Б.' $false $false 28) '<w:spacing w:before="0" w:after="2000" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
+    $x += C 'Львів – 2026' 28 $false 0
     $x
 }
 

@@ -10,6 +10,7 @@
       <ID>Employee</ID>
       <Name>Працівник</Name>
       <Usage>Key</Usage>
+      <EstimatedCount>101000</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>Integer</DataType>
@@ -53,6 +54,7 @@
     <Attribute>
       <ID>Gender</ID>
       <Name>Стать</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>
@@ -67,6 +69,7 @@
     <Attribute>
       <ID>AgeGroup</ID>
       <Name>Вікова група</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>
@@ -81,6 +84,7 @@
     <Attribute>
       <ID>City</ID>
       <Name>Місто проживання</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>
@@ -95,6 +99,7 @@
     <Attribute>
       <ID>Status</ID>
       <Name>Статус</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>
@@ -109,6 +114,7 @@
     <Attribute>
       <ID>Version</ID>
       <Name>Версія запису</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>

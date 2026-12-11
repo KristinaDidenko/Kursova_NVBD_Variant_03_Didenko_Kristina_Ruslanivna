@@ -1,0 +1,22 @@
+﻿Рисунок 2.1 – ER-діаграма бази даних HR_OLTP  →  Rys_2.1_er_diagram.png
+Рисунок 2.2 – Тест тригера: порушення бізнес-правила відхиляється  →  Rys_2.2_07_test_tryhera.jpg
+Рисунок 2.3 – Використання відпусток із підсумками ROLLUP (звіт 2)  →  Rys_2.3_04_vidpustky_z_pidsumkamy.jpg
+Рисунок 2.4 – Аналіз плинності кадрів (звіт 5)  →  Rys_2.4_05_plynnist_kadriv.jpg
+Рисунок 3.1 – Обсяг бази та чисельність працівників за роками  →  Rys_3.1_01_obsyag_bazy_ta_chyselnist.jpg
+Рисунок 4.1 – Control Flow головного пакета 00_Master  →  Rys_4.1_08_SSIS_00_Master_ControlFlow.png
+Рисунок 4.2 – Foreach Loop у пакеті 03_FactPayroll  →  Rys_4.2_10_SSIS_03_FactPayroll_ForeachLoop.png
+Рисунок 4.3 – Data Flow завантаження FactPayroll  →  Rys_4.3_11_SSIS_03_FactPayroll_DataFlow.png
+Рисунок 4.4 – Data Flow завантаження DimEmployee (SCD 1 і SCD 2)  →  Rys_4.4_12_SSIS_02_DimEmployee_SCD.png
+Рисунок 4.5 – Обробник події OnError  →  Rys_4.5_09_SSIS_EventHandler_OnError.png
+Рисунок 5.1 – Структура куба «Кадри»: групи мір, виміри, подання джерела даних  →  Rys_5.1_13_SSAS_Cube_Structure.png
+Рисунок 5.2 – Скрипт обчислень куба  →  Rys_5.2_14_SSAS_Calculations.png
+Рисунок 5.3 – KPI «Плинність кадрів»  →  Rys_5.3_15_SSAS_KPI.png
+Рисунок 5.4 – Партиції та агрегації  →  Rys_5.4_16_SSAS_Partitions.png
+Рисунок 5.5 – Результат MDX-запиту: рух персоналу, плинність та KPI  →  Rys_5.5_17_SSAS_MDX_Turnover_KPI.png
+Рисунок 5.6 – Результат MDX-запиту: ФОП, середня зарплата, приріст до минулого року  →  Rys_5.6_18_SSAS_MDX_Payroll_YoY.png
+Рисунок 6.1 – Звіт 1. Список працівників відділу  →  Rys_6.1_19_SSRS_01_DepartmentEmployees.png
+Рисунок 6.2 – Звіт 2. Використання відпусток  →  Rys_6.2_20_SSRS_02_VacationUsage.png
+Рисунок 6.3 – Звіт 3. Довідка про посаду та оклад  →  Rys_6.3_21_SSRS_03_EmployeeCertificate.png
+Рисунок 6.4 – Звіт 4. Відділи з керівниками  →  Rys_6.4_22_SSRS_04_DepartmentsWithManagers.png
+Рисунок 6.5 – Звіт 5. Аналіз плинності кадрів  →  Rys_6.5_23_SSRS_05_Turnover.png
+Рисунок 6.6 – Звіт 6. Кадровий дашборд  →  Rys_6.6_24_SSRS_06_Dashboard.png

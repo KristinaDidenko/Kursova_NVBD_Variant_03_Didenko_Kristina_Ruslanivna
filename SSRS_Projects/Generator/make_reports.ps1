@@ -36,7 +36,10 @@ function Box($v, [hashtable]$o = @{}, [switch]$cell) {
   $st += '<VerticalAlign>Middle</VerticalAlign><PaddingLeft>4pt</PaddingLeft><PaddingRight>4pt</PaddingRight><PaddingTop>2pt</PaddingTop><PaddingBottom>2pt</PaddingBottom>'
   $pos = ''
   if (-not $cell) { $pos = '<Top>' + (U $o.T) + '</Top><Left>' + (U $o.L) + '</Left><Height>' + (U $o.H) + '</Height><Width>' + (U $o.W) + '</Width>' }
-  '<Textbox Name="' + $name + '"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns>' + $run + '</TextRuns><Style><TextAlign>' + $al + '</TextAlign></Style></Paragraph></Paragraphs><rd:DefaultName>' + $name + '</rd:DefaultName>' + $pos + '<Style>' + $st + '</Style></Textbox>'
+  $us = ''; if ($o.Sort) { $us = '<UserSort><SortExpression>' + (E $o.Sort) + '</SortExpression>' + $(if ($o.SortScope) { '<SortExpressionScope>' + $o.SortScope + '</SortExpressionScope>' } else { '' }) + '</UserSort>' }
+  $dm = ''; if ($o.DocMap) { $dm = '<DocumentMapLabel>' + (E $o.DocMap) + '</DocumentMapLabel>' }
+  $dr = ''; if ($o.Drill) { $dr = '<ActionInfo><Actions><Action><Drillthrough><ReportName>' + $o.Drill.Report + '</ReportName><Parameters><Parameter Name="' + $o.Drill.Param + '"><Value>' + (E $o.Drill.Value) + '</Value></Parameter></Parameters></Drillthrough></Action></Actions></ActionInfo>' }
+  '<Textbox Name="' + $name + '"><CanGrow>true</CanGrow>' + $us + '<KeepTogether>true</KeepTogether>' + $dr + $dm + '<Paragraphs><Paragraph><TextRuns>' + $run + '</TextRuns><Style><TextAlign>' + $al + '</TextAlign></Style></Paragraph></Paragraphs><rd:DefaultName>' + $name + '</rd:DefaultName>' + $pos + '<Style>' + $st + '</Style></Textbox>'
 }
 function Tb($v, $l, $t, $w, $h, [hashtable]$o = @{}) { $o.L = $l; $o.T = $t; $o.W = $w; $o.H = $h; Box $v $o }
 
@@ -62,8 +65,11 @@ function RowXml($cells, $def, $h = 0.65) { '<TablixRow><Height>' + (U $h) + '</H
 function Table($name, $ds, $l, $t, $cols, [hashtable]$o = @{}) {
   $hdr = @(); $det = @()
   foreach ($c in $cols) {
-    $hdr += @{ E = $c.H; A = 'Center' }
+    $hh = @{ E = $c.H; A = 'Center' }
+    if ($c.S) { $hh.Sort = $c.S }
+    $hdr += $hh
     $d = @{ E = $c.E; Fmt = $c.F; Align = $(if ($c.A) { $c.A } else { 'Left' }) }
+    if ($c.Drill) { $d.Drill = $c.Drill }
     if ($c.FW) { $d.FW = $c.FW }
     $det += $d
   }
@@ -96,12 +102,13 @@ function Table($name, $ds, $l, $t, $cols, [hashtable]$o = @{}) {
 }
 
 # ---------------------------------------------------------------- діаграма
-function Axis($name, $title, $fmt, $grid, $loc, $interval = $null) {
+function Axis($name, $title, $fmt, $grid, $loc, $interval = $null, $hide = $false) {
   $x = '<ChartAxis Name="' + $name + '"><Style><FontSize>8pt</FontSize>' + $(if ($fmt) { '<Format>' + $fmt + '</Format>' } else { '' }) + '</Style>'
   if ($title) { $x += '<ChartAxisTitle><Caption>' + (E $title) + '</Caption><Style><FontSize>8pt</FontSize></Style></ChartAxisTitle>' }
   if ($interval) { $x += '<Interval>' + $interval + '</Interval>' }
   $x += '<ChartMajorGridLines><Enabled>' + $(if ($grid) { 'True' } else { 'False' }) + '</Enabled><Style><Border><Color>#E1E6EE</Color></Border></Style></ChartMajorGridLines>'
   if ($loc) { $x += '<Location>' + $loc + '</Location>' }
+  if ($hide) { $x += '<Visible>False</Visible>' }
   $x + '</ChartAxis>'
 }
 function Chart($name, $ds, $l, $t, $w, $h, [hashtable]$o) {
@@ -131,15 +138,15 @@ function Chart($name, $ds, $l, $t, $w, $h, [hashtable]$o) {
   $serH += '</ChartMembers></ChartSeriesHierarchy>'; $ser += '</ChartSeriesCollection>'
   if ($o.Pie) { $area = '<ChartAreas><ChartArea Name="Default"><Style /></ChartArea></ChartAreas>' }
   else {
-    $cax = '<ChartCategoryAxes>' + (Axis 'Primary' $o.CatTitle $null $false $null $o.CatInterval) + '</ChartCategoryAxes>'
-    $vax = '<ChartValueAxes>' + (Axis 'Primary' $o.ValTitle $o.ValFmt $true $null)
+    $cax = '<ChartCategoryAxes>' + (Axis 'Primary' $o.CatTitle $null $false $null $o.CatInterval ([bool]$o.Spark)) + '</ChartCategoryAxes>'
+    $vax = '<ChartValueAxes>' + (Axis 'Primary' $o.ValTitle $o.ValFmt (-not $o.Spark) $null $null ([bool]$o.Spark))
     if ($sec) { $vax += (Axis 'Secondary' $o.Val2Title $o.Val2Fmt $false 'Opposite') }
     $vax += '</ChartValueAxes>'
     $area = '<ChartAreas><ChartArea Name="Default">' + $cax + $vax + '<Style /></ChartArea></ChartAreas>'
   }
   $leg = ''
   if ($o.Legend) { $leg = '<ChartLegends><ChartLegend Name="Default"><Style><FontSize>8pt</FontSize></Style><Position>' + $(if ($o.LegendPos) { $o.LegendPos } else { 'BottomCenter' }) + '</Position></ChartLegend></ChartLegends>' }
-  $title = '<ChartTitles><ChartTitle Name="Default"><Caption>' + (E $o.Title) + '</Caption><Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#1F4E79</Color><TextAlign>Left</TextAlign></Style></ChartTitle></ChartTitles>'
+  $title = if ($o.Spark) { '' } else { '<ChartTitles><ChartTitle Name="Default"><Caption>' + (E $o.Title) + '</Caption><Style><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight><Color>#1F4E79</Color><TextAlign>Left</TextAlign></Style></ChartTitle></ChartTitles>' }
   '<Chart Name="' + $name + '">' + $catH + $serH + '<ChartData>' + $ser + '</ChartData>' + $area + $leg + $title + '<Palette>' + $(if ($o.Palette) { $o.Palette } else { 'BrightPastel' }) + '</Palette><ChartNoDataMessage Name="NoDataMessage"><Caption>Немає даних</Caption><Style><FontSize>10pt</FontSize></Style></ChartNoDataMessage><DataSetName>' + $ds + '</DataSetName><Top>' + (U $t) + '</Top><Left>' + (U $l) + '</Left><Height>' + (U $h) + '</Height><Width>' + (U $w) + '</Width><Style><Border><Color>#C9D3E0</Color><Style>Solid</Style></Border><BackgroundColor>White</BackgroundColor></Style></Chart>'
 }
 
@@ -154,7 +161,7 @@ function DataSet([hashtable]$d) {
   }
   if ($d.Proc) { $q += '<CommandType>StoredProcedure</CommandType><CommandText>' + (E $d.Proc) + '</CommandText>' } else { $q += '<CommandText>' + (E $d.Sql) + '</CommandText>' }
   $q += '</Query><Fields>'
-  foreach ($f in $d.Fields) { $p = $f -split ':'; $q += '<Field Name="' + $p[0] + '"><DataField>' + $p[0] + '</DataField><rd:TypeName>' + $typeMap[$p[1]] + '</rd:TypeName></Field>' }
+  foreach ($f in $d.Fields) { $p = $f -split ':'; $df = if ($p.Count -gt 2) { E $p[2] } else { $p[0] }; $q += '<Field Name="' + $p[0] + '"><DataField>' + $df + '</DataField><rd:TypeName>' + $typeMap[$p[1]] + '</rd:TypeName></Field>' }
   '<DataSet Name="' + $d.Name + '">' + $q + '</Fields></DataSet>'
 }
 function Param([hashtable]$p) {
@@ -171,8 +178,9 @@ function Param([hashtable]$p) {
 }
 
 # ---------------------------------------------------------------- звіт
-$dsGuid = @{ HR_OLTP = '3b1c8a52-6f0d-4e3a-9d1b-0a6f4c9e1a01'; HR_DW = '3b1c8a52-6f0d-4e3a-9d1b-0a6f4c9e1a02' }
+$dsGuid = @{ HR_OLTP = '3b1c8a52-6f0d-4e3a-9d1b-0a6f4c9e1a01'; HR_DW = '3b1c8a52-6f0d-4e3a-9d1b-0a6f4c9e1a02'; HR_OLAP = '3b1c8a52-6f0d-4e3a-9d1b-0a6f4c9e1a03' }
 function Report($file, $datasets, $params, $body, $bodyH, $pageW = 29.7, $pageH = 21.0, $bodyBg = 'White', $footerTxt = '') {
+  if ($pageW -lt 15) { $script:small = $true } else { $script:small = $false }
   $m = 1.2; $bw = $pageW - 2 * $m
   $srcs = ($datasets | ForEach-Object { $_.Src } | Select-Object -Unique)
   $x = '<?xml version="1.0" encoding="utf-8"?>' + "`n" + '<Report MustUnderstand="df" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:df="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition/defaultfontfamily"><df:DefaultFontFamily>Segoe UI</df:DefaultFontFamily><AutoRefresh>0</AutoRefresh><DataSources>'
@@ -208,11 +216,11 @@ $pr = @(
   @{ Name = 'IncludeSub'; Type = 'Boolean'; Prompt = 'Включати підпорядковані відділи'; Static = $yes_no; Def = 'true' },
   @{ Name = 'OnlyActive'; Type = 'Boolean'; Prompt = 'Лише працюючі'; Static = $yes_no; Def = 'true' })
 $cols = @(
-  @{ H = 'Таб. №'; E = '=Fields!PersonnelNumber.Value'; W = 2.7 }, @{ H = 'ПІБ'; E = '=Fields!FullName.Value'; W = 6.3 }, @{ H = 'Посада'; E = '=Fields!PositionName.Value'; W = 6.2 },
-  @{ H = 'Категорія'; E = '=Fields!Category.Value'; W = 3.4 }, @{ H = 'Оклад, грн'; E = '=Fields!Salary.Value'; W = 2.9; F = 'N2'; A = 'Right' },
-  @{ H = 'Прийнято'; E = '=Fields!HireDate.Value'; W = 2.4; F = 'dd.MM.yyyy'; A = 'Center' }, @{ H = 'Стаж, р.'; E = '=Fields!TenureYears.Value'; W = 1.9; F = 'N1'; A = 'Right' })
+  @{ H = 'Таб. № ⇅'; S = '=Fields!PersonnelNumber.Value'; E = '=Fields!PersonnelNumber.Value'; W = 2.7 }, @{ H = 'ПІБ ⇅'; S = '=Fields!FullName.Value'; E = '=Fields!FullName.Value'; W = 6.3 }, @{ H = 'Посада ⇅'; S = '=Fields!PositionName.Value'; E = '=Fields!PositionName.Value'; W = 6.2 },
+  @{ H = 'Категорія'; E = '=Fields!Category.Value'; W = 3.4 }, @{ H = 'Оклад, грн ⇅'; S = '=Fields!Salary.Value'; E = '=Fields!Salary.Value'; W = 2.9; F = 'N2'; A = 'Right' },
+  @{ H = 'Прийнято ⇅'; S = '=Fields!HireDate.Value'; E = '=Fields!HireDate.Value'; W = 2.4; F = 'dd.MM.yyyy'; A = 'Center' }, @{ H = 'Стаж, р. ⇅'; S = '=Fields!TenureYears.Value'; E = '=Fields!TenureYears.Value'; W = 1.9; F = 'N1'; A = 'Right' })
 $g = @{ Name = 'DeptGroup'; Expr = '=Fields!DepartmentName.Value'; Cells = @(
-    @{ Name = 'tbDeptHdr'; E = '="▼ "&Fields!DepartmentName.Value&"  —  працівників: "&CountRows()&",  середній оклад: "&Format(Avg(Fields!Salary.Value),"N2")&" грн"'; Span = 7 }, @{}, @{}, @{}, @{}, @{}, @{}) }
+    @{ Name = 'tbDeptHdr'; DocMap = '=Fields!DepartmentName.Value'; E = '="▼ "&Fields!DepartmentName.Value&"  —  працівників: "&CountRows()&",  середній оклад: "&Format(Avg(Fields!Salary.Value),"N2")&" грн"'; Span = 7 }, @{}, @{}, @{}, @{}, @{}, @{}) }
 $tot = @(@{ E = '="УСЬОГО працівників: "&CountRows()'; Span = 4 }, @{}, @{}, @{}, @{ E = '=Avg(Fields!Salary.Value)'; Fmt = 'N2'; Align = 'Right' }, @{ E = '' }, @{ E = '=Avg(Fields!TenureYears.Value)'; Fmt = 'N1'; Align = 'Right' })
 $body = (Title 'Список працівників відділу' '="Відділ: "&Parameters!Department.Label&"  |  з підлеглими: "&Parameters!IncludeSub.Label&"  |  лише працюючі: "&Parameters!OnlyActive.Label' 25.8) +
   (Table 'tblEmployees' 'DS_Employees' 0 1.8 $cols @{ Group = $g; Total = $tot })
@@ -230,9 +238,9 @@ $pr = @(
   @{ Name = 'Department'; Type = 'Integer'; Prompt = 'Відділ'; ValidDs = 'DS_DeptList', 'DepartmentID', 'DepartmentName'; Def = '0' })
 $isTot = '=Fields!VacationType.Value = "Разом по відділу" OrElse IsNothing(Fields!VacationType.Value)'
 $cols = @(
-  @{ H = 'Відділ'; E = '=Fields!DepartmentName.Value'; W = 7.4 }, @{ H = 'Тип відпустки'; E = '=IIf(IsNothing(Fields!VacationType.Value),"УСЬОГО",Fields!VacationType.Value)'; W = 6.6 },
-  @{ H = 'Відпусток'; E = '=Fields!VacationsCount.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Працівників'; E = '=Fields!EmployeesCount.Value'; W = 3.0; F = 'N0'; A = 'Right' },
-  @{ H = 'Днів усього'; E = '=Fields!TotalDays.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Середня, днів'; E = '=Fields!AvgDays.Value'; W = 3.0; F = 'N1'; A = 'Right' })
+  @{ H = 'Відділ ⇅'; S = '=Fields!DepartmentName.Value'; E = '=Fields!DepartmentName.Value'; W = 7.4 }, @{ H = 'Тип відпустки'; E = '=IIf(IsNothing(Fields!VacationType.Value),"УСЬОГО",Fields!VacationType.Value)'; W = 6.6 },
+  @{ H = 'Відпусток ⇅'; S = '=Fields!VacationsCount.Value'; E = '=Fields!VacationsCount.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Працівників'; E = '=Fields!EmployeesCount.Value'; W = 3.0; F = 'N0'; A = 'Right' },
+  @{ H = 'Днів усього ⇅'; S = '=Fields!TotalDays.Value'; E = '=Fields!TotalDays.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Середня, днів'; E = '=Fields!AvgDays.Value'; W = 3.0; F = 'N1'; A = 'Right' })
 $det = @{ FW = '=IIf(' + $isTot.Substring(1) + ',"Bold","Normal")'; Bg = '=IIf(' + $isTot.Substring(1) + ',"#DCE6F2",IIf(RowNumber(Nothing) Mod 2 = 0,"#F3F6FA","White"))' }
 foreach ($c in $cols) { $c.FW = $det.FW }
 $chart = Chart 'chVacDays' 'DS_Vacations' 0 1.7 25.8 6.8 @{ Title = 'Днів відпусток за типами'; CatInterval = 1; Cat = '=Fields!VacationType.Value'
@@ -362,8 +370,35 @@ $gauge = '<GaugePanel Name="gpTurn"><RadialGauges><RadialGauge Name="rgTurn"><To
   '<ScaleRanges><ScaleRange Name="rngOk"><StartValue><Value>0</Value></StartValue><EndValue><Value>5</Value></EndValue><Style><BackgroundColor>#4C9F70</BackgroundColor></Style></ScaleRange><ScaleRange Name="rngWarn"><StartValue><Value>5</Value></StartValue><EndValue><Value>10</Value></EndValue><Style><BackgroundColor>#F0A30A</BackgroundColor></Style></ScaleRange><ScaleRange Name="rngBad"><StartValue><Value>10</Value></StartValue><EndValue><Value>20</Value></EndValue><Style><BackgroundColor>#D9534F</BackgroundColor></Style></ScaleRange></ScaleRanges>' +
   '<MinimumValue><Value>0</Value></MinimumValue><MaximumValue><Value>20</Value></MaximumValue></RadialScale></GaugeScales><PivotX>50</PivotX><PivotY>60</PivotY></RadialGauge></RadialGauges><DataSetName>DS_KPI</DataSetName><Top>1.0cm</Top><Left>0.2cm</Left><Height>4.7cm</Height><Width>8.0cm</Width><Style><Border><Style>None</Style></Border></Style></GaugePanel>'
 $gbox = '<Rectangle Name="rcGauge"><ReportItems>' + (Tb 'Плинність кадрів, % (звільнено / чисельність)' 0.2 0.1 8 0.6 @{ Size = 10; Bold = $true; Color = '#1F4E79' }) + $gauge + (Tb ('="Значення: "&Format(' + $tp.Substring(1) + ',"N2")&" %"') 0.2 5.7 8 0.6 @{ Size = 9; Bold = $true; Align = 'Center' }) + '</ReportItems><KeepTogether>true</KeepTogether><Top>' + (U $bt) + '</Top><Left>' + (U 17.8) + '</Left><Height>' + (U 6.4) + '</Height><Width>' + (U 8.4) + '</Width><Style><Border><Color>#C9D3E0</Color><Style>Solid</Style><Width>0.75pt</Width></Border><BackgroundColor>White</BackgroundColor></Style></Rectangle>'
-$body = (Tb '="Дашборд кадрової аналітики — "&Parameters!Year.Value&" рік"' 0 0 26 1.0 @{ Size = 18; Bold = $true; Color = '#1F4E79' }) + (Tb 'Джерело: сховище даних HR_DW (факти нарахувань, відпусток і руху персоналу)' 0 0.95 26 0.55 @{ Size = 9; Italic = $true; Color = '#4B5563' }) + $cards + $charts + $bar + $gbox
+$spark = Chart 'spYear' 'DS_ByYear' 2.9 ($kt + 0.7) 2.0 1.0 @{ Spark = $true; Cat = '=Fields!Year.Value'; Series = @(@{ Name = 'ФОП'; Y = '=Sum(Fields!Payroll.Value)'; Type = 'Line'; Color = '#1F4E79' }) }
+$body = (Tb '="Дашборд кадрової аналітики — "&Parameters!Year.Value&" рік"' 0 0 26 1.0 @{ Size = 18; Bold = $true; Color = '#1F4E79'; DocMap = 'Дашборд кадрової аналітики' }) + (Tb 'Джерело: сховище даних HR_DW (факти нарахувань, відпусток і руху персоналу)' 0 0.95 26 0.55 @{ Size = 9; Italic = $true; Color = '#4B5563' }) + $cards + $spark + $charts + $bar + $gbox
 Report '06_HR_Dashboard.rdl' $ds $pr $body ($bt + 6.6) 29.7 21 '#EEF2F7' 'Дашборд'
+
+# ================================================================ Звіт 8. Підзвіт «Підрозділи за містами» (використовується як Subreport у звіті 7)
+$ds = @(@{ Name = 'DS_CityStat'; Src = 'HR_OLTP'; Sql = 'SELECT City, COUNT(*) AS Cnt FROM dbo.Departments WHERE City IS NOT NULL GROUP BY City ORDER BY City'; Fields = 'City:s', 'Cnt:i' })
+$cols = @(@{ H = 'Місто'; E = '=Fields!City.Value'; W = 4.6 }, @{ H = 'Підрозділів'; E = '=Fields!Cnt.Value'; W = 3.0; F = 'N0'; A = 'Right' })
+$tot = @(@{ E = 'Усього' }, @{ E = '=Sum(Fields!Cnt.Value)'; Fmt = 'N0'; Align = 'Right' })
+$body = (Tb 'Підрозділи за містами' 0 0 7.6 0.7 @{ Size = 11; Bold = $true; Color = '#1F4E79' }) + (Table 'tblCities' 'DS_CityStat' 0 0.9 $cols @{ Total = $tot })
+Report '08_Sub_DepartmentsByCity.rdl' $ds $null $body 7 10 21 'White' 'Підзвіт'
+
+# ================================================================ Звіт 7. Аналітика з куба HR_OLAP (MDX, підзвіт, drill-through)
+$mdx = 'SELECT NON EMPTY { [Measures].[Фонд оплати праці], [Measures].[Ковзне середнє ФОП, 3 періоди], [Measures].[Середня зарплата], [Measures].[Кількість працівників] } ON COLUMNS, NON EMPTY [Дата].[Календар].[Рік].Members ON ROWS FROM [Кадри]'
+$ds = @(@{ Name = 'DS_Cube'; Src = 'HR_OLAP'; Sql = $mdx
+    Fields = 'Year:s:[Дата].[Календар].[Рік].[MEMBER_CAPTION]', 'Payroll:d:[Measures].[Фонд оплати праці]', 'MovAvg:d:[Measures].[Ковзне середнє ФОП, 3 періоди]', 'AvgSalary:d:[Measures].[Середня зарплата]', 'Staff:i:[Measures].[Кількість працівників]' })
+$pr = @(@{ Name = 'YearFrom'; Type = 'Integer'; Prompt = 'Рік з'; Static = (2007..2025 | ForEach-Object { , @($_, "$_") }); Def = '2015' })
+$yf = @{ Expr = '=CInt(Left(Fields!Year.Value,4))'; Op = 'GreaterThanOrEqual'; Value = '=Parameters!YearFrom.Value' }
+$chart = Chart 'chCube' 'DS_Cube' 0 1.7 16.2 7.2 @{ Title = 'ФОП та ковзне середнє (3 періоди), млн грн — дані куба'; Cat = '=Fields!Year.Value'; CatInterval = 2; Legend = $true; Filter = $yf
+  Series = @(@{ Name = 'ФОП'; Y = '=Sum(Fields!Payroll.Value)/1000000'; Type = 'Column'; Color = '#2F75B5' }, @{ Name = 'Ковзне середнє'; Y = '=Sum(Fields!MovAvg.Value)/1000000'; Type = 'Line'; Color = '#F0A30A' }); ValFmt = 'N0' }
+$sub = '<Subreport Name="srCities"><ReportName>08_Sub_DepartmentsByCity</ReportName><Top>1.7cm</Top><Left>16.6cm</Left><Height>7.2cm</Height><Width>9.2cm</Width><Style><Border><Color>#C9D3E0</Color><Style>Solid</Style></Border></Style></Subreport>'
+$cols = @(
+  @{ H = 'Рік (клік — дашборд) ⇅'; S = '=Fields!Year.Value'; E = '=Fields!Year.Value'; W = 6.0; Drill = @{ Report = '06_HR_Dashboard'; Param = 'Year'; Value = '=CInt(Left(Fields!Year.Value,4))' } },
+  @{ H = 'ФОП, грн ⇅'; S = '=Fields!Payroll.Value'; E = '=Fields!Payroll.Value'; W = 5.0; F = 'N0'; A = 'Right' },
+  @{ H = 'Ковзне середнє ФОП'; E = '=Fields!MovAvg.Value'; W = 5.0; F = 'N0'; A = 'Right' },
+  @{ H = 'Середня зарплата'; E = '=Fields!AvgSalary.Value'; W = 4.6; F = 'N2'; A = 'Right' },
+  @{ H = 'Працівників (Distinct Count)'; E = '=Fields!Staff.Value'; W = 5.2; F = 'N0'; A = 'Right' })
+$body = (Title 'Аналітика кадрів з OLAP-куба' 'Джерело: куб HR_OLAP (Analysis Services), MDX-запит; підзвіт — підрозділи за містами; клік по року відкриває дашборд (drill-through)' 25.8) + $chart + $sub +
+  (Table 'tblCube' 'DS_Cube' 0 9.3 $cols @{ Filter = $yf })
+Report '07_OLAP_Cube.rdl' $ds $pr $body 20 29.7 21 'White' 'Аналітика з куба'
 
 # ================================================================ Джерела даних і проєкт
 $rdsT = @'
@@ -378,12 +413,14 @@ $rdsT = @'
 </RptDataSource>
 '@
 foreach ($k in 'HR_OLTP', 'HR_DW') { Save "$k.rds" ($rdsT.Replace('@NAME@', $k).Replace('@SRV@', $Server).Replace('@ID@', $dsGuid[$k])) }
+# спільне джерело даних, підключене до OLAP-куба (Analysis Services, MDX)
+Save 'HR_OLAP.rds' ($rdsT.Replace('<Extension>SQL</Extension>', '<Extension>OLEDB-MD</Extension>').Replace('Data Source=@SRV@;', 'Data Source=@SRV@;Provider=MSOLAP;').Replace('@NAME@', 'HR_OLAP').Replace('@SRV@', $Server).Replace('@ID@', $dsGuid['HR_OLAP']))
 $reports = Get-ChildItem $Out -Filter *.rdl | Sort-Object Name
 $cfg = ''
 foreach ($c in 'Debug', 'DebugLocal', 'Release') {
   $cfg += "  <PropertyGroup Condition=`" '`$(Configuration)' == '$c' `">`n    <FullPath>$c</FullPath>`n    <OutputPath>bin\$c</OutputPath>`n    <ErrorLevel>2</ErrorLevel>`n    <OverwriteDatasets>False</OverwriteDatasets>`n    <OverwriteDataSources>False</OverwriteDataSources>`n    <TargetServerVersion>SSRS2016</TargetServerVersion>`n    <Platform>Win32</Platform>`n    <TargetReportFolder>HR_Reports</TargetReportFolder>`n    <TargetDatasetFolder>Datasets</TargetDatasetFolder>`n    <TargetDatasourceFolder>Data Sources</TargetDatasourceFolder>`n    <TargetReportPartFolder>Report Parts</TargetReportPartFolder>`n    <TargetServerURL>http://localhost/reportserver</TargetServerURL>`n  </PropertyGroup>`n"
 }
-$proj = "<?xml version=`"1.0`" encoding=`"utf-8`"?>`n<Project ToolsVersion=`"Current`" xmlns=`"http://schemas.microsoft.com/developer/msbuild/2003`">`n$cfg  <PropertyGroup>`n    <DataSources>@(DataSource)</DataSources>`n    <DataSets>@(DataSet)</DataSets>`n    <Reports>@(Report)</Reports>`n  </PropertyGroup>`n  <ItemGroup>`n    <DataSource Include=`"HR_DW.rds`" />`n    <DataSource Include=`"HR_OLTP.rds`" />`n  </ItemGroup>`n  <ItemGroup>`n" +
+$proj = "<?xml version=`"1.0`" encoding=`"utf-8`"?>`n<Project ToolsVersion=`"Current`" xmlns=`"http://schemas.microsoft.com/developer/msbuild/2003`">`n$cfg  <PropertyGroup>`n    <DataSources>@(DataSource)</DataSources>`n    <DataSets>@(DataSet)</DataSets>`n    <Reports>@(Report)</Reports>`n  </PropertyGroup>`n  <ItemGroup>`n    <DataSource Include=`"HR_DW.rds`" />`n    <DataSource Include=`"HR_OLAP.rds`" />`n    <DataSource Include=`"HR_OLTP.rds`" />`n  </ItemGroup>`n  <ItemGroup>`n" +
   (($reports | ForEach-Object { "    <Report Include=`"$($_.Name)`" />`n" }) -join '') + "  </ItemGroup>`n  <Import Project=`"`$(MSBuildExtensionsPath)\Reporting Services\Microsoft.ReportingServices.MSBuilder.targets`" />`n</Project>"
 Save 'HR_Reports.rptproj' $proj
 $pg = '{5C1E0B7A-2D4F-4B7E-9A31-6D8F0C2E7A10}'

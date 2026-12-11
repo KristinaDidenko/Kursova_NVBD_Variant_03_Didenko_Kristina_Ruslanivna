@@ -1,0 +1,19 @@
+-- Варіант 7 «Облік кадрів». Додаткові MDX-запити до куба «Кадри» (HR_OLAP).
+-- Запит 11. Усі типи мір: Sum, Count, Min, Max, Average (AverageOfChildren), Distinct Count + розрахункові.
+SELECT
+  { [Measures].[Фонд оплати праці],          -- Sum
+    [Measures].[Кількість нарахувань],       -- Count
+    [Measures].[Мінімальне нарахування],     -- Min
+    [Measures].[Максимальне нарахування],    -- Max
+    [Measures].[Середній оклад за періодами],-- Average (AverageOfChildren)
+    [Measures].[Кількість працівників],      -- Distinct Count
+    [Measures].[Середня зарплата] }          -- Calculated
+  ON COLUMNS,
+  [Дата].[Календар].[Рік].Members ON ROWS
+FROM [Кадри];
+
+-- Запит 12. Ковзне середнє ФОП за 3 місяці (Moving Average) по місяцях 2025 року.
+SELECT
+  { [Measures].[Фонд оплати праці], [Measures].[Ковзне середнє ФОП, 3 періоди] } ON COLUMNS,
+  Descendants([Дата].[Календар].[Рік].&[2025], [Дата].[Календар].[Місяць]) ON ROWS
+FROM [Кадри];

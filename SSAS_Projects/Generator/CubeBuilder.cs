@@ -45,10 +45,13 @@ static class CubeBuilder
             BuildDataSource();
             BuildDsv();
             var dims = BuildDimensions();
+            SetEstimatedCounts(dims);
             var cube = BuildCube(dims);
 
             Console.WriteLine("Розгортання структури на сервері...");
             db.Update(UpdateOptions.ExpandFull);
+
+            DesignAggregations();
 
             if (process)
             {
@@ -56,6 +59,8 @@ static class CubeBuilder
                 Console.WriteLine("Обробка (ProcessFull)...");
                 db.Process(ProcessType.ProcessFull);
                 Console.WriteLine("Оброблено за {0:F0} с", (DateTime.Now - t).TotalSeconds);
+                db.Backup("HR_OLAP.abf", true);      // резервна копія в каталозі Backup екземпляра SSAS
+                Console.WriteLine("Резервну копію HR_OLAP.abf створено");
             }
 
             WriteProject(srv, projectDir);
@@ -68,6 +73,41 @@ static class CubeBuilder
             return 1;
         }
         finally { srv.Disconnect(); }
+    }
+
+    // Оцінка кількості значень атрибутів — потрібна майстру агрегацій
+    static void SetEstimatedCounts(Dictionary<string, Dimension> dims)
+    {
+        var keyRows = new Dictionary<string, long> {
+            { "Date", 7670 }, { "Employee", 101000 }, { "Department", 32 }, { "Position", 80 },
+            { "VacationType", 8 }, { "TerminationReason", 12 } };
+        foreach (var kv in dims)
+        {
+            long keyCount = keyRows.ContainsKey(kv.Key) ? keyRows[kv.Key] : 100;
+            foreach (DimensionAttribute a in kv.Value.Attributes)
+            {
+                long n;
+                if (a.Usage == AttributeUsage.Key) n = keyCount;
+                else if (kv.Key == "Date" && a.ID == "Year") n = 21;
+                else if (kv.Key == "Date" && a.ID == "Quarter") n = 84;
+                else if (kv.Key == "Date" && a.ID == "Month") n = 252;
+                else n = Math.Min(keyCount, 20);
+                a.EstimatedCount = n;
+            }
+        }
+    }
+
+    // Майстер агрегацій (Design Aggregations): довести оптимізацію дизайну до 30 % і більше
+    static void DesignAggregations()
+    {
+        var cube = db.Cubes.FindByName("Кадри");
+        var ad = cube.MeasureGroups.Find("Payroll").AggregationDesigns.Find("AggPayroll");
+        ad.InitializeDesign();
+        double opt = 0, storage = 0; long count = 0; bool fin = false;
+        for (int i = 0; i < 200 && !fin && opt < 30.0; i++)
+            ad.DesignAggregations(out opt, out storage, out count, out fin);
+        ad.FinalizeDesign();
+        Console.WriteLine("Дизайн агрегацій: оптимізація {0:F1} %, агрегацій {1}", opt, count);
     }
 
     // ---------------------------------------------------------------- джерело і DSV
@@ -342,6 +382,8 @@ static class CubeBuilder
         Msr(pay, "Премії", "BonusAmount", "FactPayroll", "BonusAmount", OleDbType.Currency, AggregationFunction.Sum, "#,##0.00", "Зарплата");
         Msr(pay, "Відпрацьовано днів", "WorkedDays", "FactPayroll", "WorkedDays", OleDbType.Integer, AggregationFunction.Sum, "#,##0", "Зарплата");
         Msr(pay, "Максимальне нарахування", "MaxGross", "FactPayroll", "GrossAmount", OleDbType.Currency, AggregationFunction.Max, "#,##0.00", "Зарплата");
+        Msr(pay, "Мінімальне нарахування", "MinGross", "FactPayroll", "GrossAmount", OleDbType.Currency, AggregationFunction.Min, "#,##0.00", "Зарплата");
+        Msr(pay, "Середній оклад за періодами", "AvgBase", "FactPayroll", "BaseAmount", OleDbType.Currency, AggregationFunction.AverageOfChildren, "#,##0.00", "Зарплата");
         CountMsr(pay, "Кількість нарахувань", "PayrollCount", "FactPayroll", "Зарплата");
         Link(pay, dims["Date"], "Date", "FactPayroll", "DateKey");
         Link(pay, dims["Employee"], "Employee", "FactPayroll", "EmployeeKey");
@@ -493,6 +535,11 @@ CREATE MEMBER CURRENTCUBE.[Measures].[Ранг відділу за ФОП]
              Order([Відділ].[Структура].CurrentMember.Siblings, [Measures].[Фонд оплати праці], BDESC),
              [Measures].[Фонд оплати праці])),
  FORMAT_STRING = '#,##0', VISIBLE = 1, DISPLAY_FOLDER = 'Зарплата', ASSOCIATED_MEASURE_GROUP = 'Нарахування';
+
+/* 10а. Ковзне середнє ФОП за 3 періоди (Moving Average) */
+CREATE MEMBER CURRENTCUBE.[Measures].[Ковзне середнє ФОП, 3 періоди]
+ AS Avg(LastPeriods(3, [Дата].[Календар].CurrentMember), [Measures].[Фонд оплати праці]),
+ FORMAT_STRING = '#,##0.00', VISIBLE = 1, DISPLAY_FOLDER = 'Часовий аналіз', ASSOCIATED_MEASURE_GROUP = 'Нарахування';
 
 /* 11. Іменований набір: 5 відділів з найбільшим ФОП */
 CREATE DYNAMIC SET CURRENTCUBE.[Топ-5 відділів за ФОП]

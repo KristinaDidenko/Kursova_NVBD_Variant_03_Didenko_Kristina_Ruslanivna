@@ -12,6 +12,7 @@
       <Name>День</Name>
       <Type>Date</Type>
       <Usage>Key</Usage>
+      <EstimatedCount>7670</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>Integer</DataType>
@@ -51,6 +52,7 @@
       <ID>Year</ID>
       <Name>Рік</Name>
       <Type>Years</Type>
+      <EstimatedCount>21</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>SmallInt</DataType>
@@ -74,6 +76,7 @@
       <ID>Quarter</ID>
       <Name>Квартал</Name>
       <Type>Quarters</Type>
+      <EstimatedCount>84</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>SmallInt</DataType>
@@ -111,6 +114,7 @@
       <ID>Month</ID>
       <Name>Місяць</Name>
       <Type>Months</Type>
+      <EstimatedCount>252</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>SmallInt</DataType>
@@ -153,6 +157,7 @@
       <ID>MonthOfYear</ID>
       <Name>Місяць року</Name>
       <Type>MonthOfYear</Type>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>UnsignedTinyInt</DataType>
@@ -175,6 +180,7 @@
     <Attribute>
       <ID>DayOfWeek</ID>
       <Name>День тижня</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>UnsignedTinyInt</DataType>
@@ -197,6 +203,7 @@
     <Attribute>
       <ID>DayType</ID>
       <Name>Тип дня</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>

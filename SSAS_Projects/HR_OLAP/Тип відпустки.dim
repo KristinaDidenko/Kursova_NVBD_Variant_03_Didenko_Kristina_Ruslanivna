@@ -10,6 +10,7 @@
       <ID>VacationType</ID>
       <Name>Тип відпустки</Name>
       <Usage>Key</Usage>
+      <EstimatedCount>8</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>Integer</DataType>
@@ -37,6 +38,7 @@
     <Attribute>
       <ID>Paid</ID>
       <Name>Оплачуваність</Name>
+      <EstimatedCount>8</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>

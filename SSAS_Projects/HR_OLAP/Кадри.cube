@@ -275,6 +275,12 @@
               <MeasureID>MaxGross</MeasureID>
             </Measure>
             <Measure>
+              <MeasureID>MinGross</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>AvgBase</MeasureID>
+            </Measure>
+            <Measure>
               <MeasureID>PayrollCount</MeasureID>
             </Measure>
           </Measures>
@@ -593,6 +599,34 @@
             <Source xsi:type="ColumnBinding">
               <TableID>dbo_FactPayroll</TableID>
               <ColumnID>GrossAmount</ColumnID>
+            </Source>
+          </Source>
+          <DisplayFolder>Зарплата</DisplayFolder>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure>
+          <ID>MinGross</ID>
+          <Name>Мінімальне нарахування</Name>
+          <AggregateFunction>Min</AggregateFunction>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>GrossAmount</ColumnID>
+            </Source>
+          </Source>
+          <DisplayFolder>Зарплата</DisplayFolder>
+          <FormatString>#,##0.00</FormatString>
+        </Measure>
+        <Measure>
+          <ID>AvgBase</ID>
+          <Name>Середній оклад за періодами</Name>
+          <AggregateFunction>AverageOfChildren</AggregateFunction>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactPayroll</TableID>
+              <ColumnID>BaseAmount</ColumnID>
             </Source>
           </Source>
           <DisplayFolder>Зарплата</DisplayFolder>
@@ -1190,6 +1224,11 @@ CREATE MEMBER CURRENTCUBE.[Measures].[Ранг відділу за ФОП]
              Order([Відділ].[Структура].CurrentMember.Siblings, [Measures].[Фонд оплати праці], BDESC),
              [Measures].[Фонд оплати праці])),
  FORMAT_STRING = '#,##0', VISIBLE = 1, DISPLAY_FOLDER = 'Зарплата', ASSOCIATED_MEASURE_GROUP = 'Нарахування';
+
+/* 10а. Ковзне середнє ФОП за 3 періоди (Moving Average) */
+CREATE MEMBER CURRENTCUBE.[Measures].[Ковзне середнє ФОП, 3 періоди]
+ AS Avg(LastPeriods(3, [Дата].[Календар].CurrentMember), [Measures].[Фонд оплати праці]),
+ FORMAT_STRING = '#,##0.00', VISIBLE = 1, DISPLAY_FOLDER = 'Часовий аналіз', ASSOCIATED_MEASURE_GROUP = 'Нарахування';
 
 /* 11. Іменований набір: 5 відділів з найбільшим ФОП */
 CREATE DYNAMIC SET CURRENTCUBE.[Топ-5 відділів за ФОП]

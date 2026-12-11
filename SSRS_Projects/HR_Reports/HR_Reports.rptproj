@@ -49,6 +49,7 @@
   </PropertyGroup>
   <ItemGroup>
     <DataSource Include="HR_DW.rds" />
+    <DataSource Include="HR_OLAP.rds" />
     <DataSource Include="HR_OLTP.rds" />
   </ItemGroup>
   <ItemGroup>
@@ -58,6 +59,8 @@
     <Report Include="04_DepartmentsWithManagers.rdl" />
     <Report Include="05_Turnover.rdl" />
     <Report Include="06_HR_Dashboard.rdl" />
+    <Report Include="07_OLAP_Cube.rdl" />
+    <Report Include="08_Sub_DepartmentsByCity.rdl" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Reporting Services\Microsoft.ReportingServices.MSBuilder.targets" />
 </Project>

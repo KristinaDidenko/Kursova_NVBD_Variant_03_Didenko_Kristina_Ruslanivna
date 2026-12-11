@@ -10,6 +10,7 @@
       <ID>Department</ID>
       <Name>Відділ</Name>
       <Usage>Key</Usage>
+      <EstimatedCount>32</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>Integer</DataType>
@@ -41,6 +42,7 @@
     <Attribute>
       <ID>Directorate</ID>
       <Name>Дирекція</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>
@@ -63,6 +65,7 @@
     <Attribute>
       <ID>DepartmentCity</ID>
       <Name>Місто відділу</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>

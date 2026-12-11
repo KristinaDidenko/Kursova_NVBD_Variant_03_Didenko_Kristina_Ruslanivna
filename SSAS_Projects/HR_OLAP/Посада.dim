@@ -10,6 +10,7 @@
       <ID>Position</ID>
       <Name>Посада</Name>
       <Usage>Key</Usage>
+      <EstimatedCount>80</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>Integer</DataType>
@@ -41,6 +42,7 @@
     <Attribute>
       <ID>Category</ID>
       <Name>Категорія</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>
@@ -55,6 +57,7 @@
     <Attribute>
       <ID>SalaryBand</ID>
       <Name>Діапазон окладу</Name>
+      <EstimatedCount>20</EstimatedCount>
       <KeyColumns>
         <KeyColumn>
           <DataType>WChar</DataType>

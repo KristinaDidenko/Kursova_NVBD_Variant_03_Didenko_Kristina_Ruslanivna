@@ -57,7 +57,7 @@ function New-ErDiagram([string]$path) {
         $y = $r.Y + 44
         foreach ($a in $ent[$k][2]) { $g.DrawString($a, $fa, [Drawing.Brushes]::Black, $r.X + 10, $y); $y += 26 }
     }
-    foreach ($l in $links) {
+    foreach ($l in @()) {
         $a = Mid $rect[$l[0]]; $b = Mid $rect[$l[1]]
         $mx = [int](($a.X + $b.X) / 2); $my = [int](($a.Y + $b.Y) / 2)
         $sz = $g.MeasureString($l[2], $fl)
@@ -183,6 +183,7 @@ function Add-Image([string]$alt, [string]$rel) {
     $id = $script:imgId
     $d = "<w:r><w:drawing><wp:inline distT=`"0`" distB=`"0`" distL=`"0`" distR=`"0`"><wp:extent cx=`"$cx`" cy=`"$cy`"/><wp:docPr id=`"$id`" name=`"Picture $id`" descr=`"$(Esc $alt)`"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect=`"1`"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri=`"http://schemas.openxmlformats.org/drawingml/2006/picture`"><pic:pic><pic:nvPicPr><pic:cNvPr id=`"$id`" name=`"$name`"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed=`"rIdImg$id`"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x=`"0`" y=`"0`"/><a:ext cx=`"$cx`" cy=`"$cy`"/></a:xfrm><a:prstGeom prst=`"rect`"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>"
     [void]$body.Append((Para $d '<w:keepNext/><w:spacing w:before="120" w:after="60" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>'))
+    if ($alt.StartsWith("~")) { $script:estLines += ($hc + 0.8) / 0.852; return }
     $script:figN++
     $num = if ($chapter) { "$chapter.$script:figN" } else { "$script:figN" }
     [void]$body.Append((Para (Run "Рисунок $num – $alt") '<w:spacing w:before="0" w:after="200" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>'))

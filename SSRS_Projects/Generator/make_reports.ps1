@@ -216,9 +216,9 @@ $pr = @(
   @{ Name = 'IncludeSub'; Type = 'Boolean'; Prompt = 'Включати підпорядковані відділи'; Static = $yes_no; Def = 'true' },
   @{ Name = 'OnlyActive'; Type = 'Boolean'; Prompt = 'Лише працюючі'; Static = $yes_no; Def = 'true' })
 $cols = @(
-  @{ H = 'Таб. № ⇅'; S = '=Fields!PersonnelNumber.Value'; E = '=Fields!PersonnelNumber.Value'; W = 2.7 }, @{ H = 'ПІБ ⇅'; S = '=Fields!FullName.Value'; E = '=Fields!FullName.Value'; W = 6.3 }, @{ H = 'Посада ⇅'; S = '=Fields!PositionName.Value'; E = '=Fields!PositionName.Value'; W = 6.2 },
-  @{ H = 'Категорія'; E = '=Fields!Category.Value'; W = 3.4 }, @{ H = 'Оклад, грн ⇅'; S = '=Fields!Salary.Value'; E = '=Fields!Salary.Value'; W = 2.9; F = 'N2'; A = 'Right' },
-  @{ H = 'Прийнято ⇅'; S = '=Fields!HireDate.Value'; E = '=Fields!HireDate.Value'; W = 2.4; F = 'dd.MM.yyyy'; A = 'Center' }, @{ H = 'Стаж, р. ⇅'; S = '=Fields!TenureYears.Value'; E = '=Fields!TenureYears.Value'; W = 1.9; F = 'N1'; A = 'Right' })
+  @{ H = 'Таб. № ▲▼'; S = '=Fields!PersonnelNumber.Value'; E = '=Fields!PersonnelNumber.Value'; W = 2.7 }, @{ H = 'ПІБ ▲▼'; S = '=Fields!FullName.Value'; E = '=Fields!FullName.Value'; W = 6.3 }, @{ H = 'Посада ▲▼'; S = '=Fields!PositionName.Value'; E = '=Fields!PositionName.Value'; W = 6.2 },
+  @{ H = 'Категорія'; E = '=Fields!Category.Value'; W = 3.4 }, @{ H = 'Оклад, грн ▲▼'; S = '=Fields!Salary.Value'; E = '=Fields!Salary.Value'; W = 2.9; F = 'N2'; A = 'Right' },
+  @{ H = 'Прийнято ▲▼'; S = '=Fields!HireDate.Value'; E = '=Fields!HireDate.Value'; W = 2.4; F = 'dd.MM.yyyy'; A = 'Center' }, @{ H = 'Стаж, р. ▲▼'; S = '=Fields!TenureYears.Value'; E = '=Fields!TenureYears.Value'; W = 1.9; F = 'N1'; A = 'Right' })
 $g = @{ Name = 'DeptGroup'; Expr = '=Fields!DepartmentName.Value'; Cells = @(
     @{ Name = 'tbDeptHdr'; DocMap = '=Fields!DepartmentName.Value'; E = '="▼ "&Fields!DepartmentName.Value&"  —  працівників: "&CountRows()&",  середній оклад: "&Format(Avg(Fields!Salary.Value),"N2")&" грн"'; Span = 7 }, @{}, @{}, @{}, @{}, @{}, @{}) }
 $tot = @(@{ E = '="УСЬОГО працівників: "&CountRows()'; Span = 4 }, @{}, @{}, @{}, @{ E = '=Avg(Fields!Salary.Value)'; Fmt = 'N2'; Align = 'Right' }, @{ E = '' }, @{ E = '=Avg(Fields!TenureYears.Value)'; Fmt = 'N1'; Align = 'Right' })
@@ -238,9 +238,9 @@ $pr = @(
   @{ Name = 'Department'; Type = 'Integer'; Prompt = 'Відділ'; ValidDs = 'DS_DeptList', 'DepartmentID', 'DepartmentName'; Def = '0' })
 $isTot = '=Fields!VacationType.Value = "Разом по відділу" OrElse IsNothing(Fields!VacationType.Value)'
 $cols = @(
-  @{ H = 'Відділ ⇅'; S = '=Fields!DepartmentName.Value'; E = '=Fields!DepartmentName.Value'; W = 7.4 }, @{ H = 'Тип відпустки'; E = '=IIf(IsNothing(Fields!VacationType.Value),"УСЬОГО",Fields!VacationType.Value)'; W = 6.6 },
-  @{ H = 'Відпусток ⇅'; S = '=Fields!VacationsCount.Value'; E = '=Fields!VacationsCount.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Працівників'; E = '=Fields!EmployeesCount.Value'; W = 3.0; F = 'N0'; A = 'Right' },
-  @{ H = 'Днів усього ⇅'; S = '=Fields!TotalDays.Value'; E = '=Fields!TotalDays.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Середня, днів'; E = '=Fields!AvgDays.Value'; W = 3.0; F = 'N1'; A = 'Right' })
+  @{ H = 'Відділ ▲▼'; S = '=Fields!DepartmentName.Value'; E = '=Fields!DepartmentName.Value'; W = 7.4 }, @{ H = 'Тип відпустки'; E = '=IIf(IsNothing(Fields!VacationType.Value),"УСЬОГО",Fields!VacationType.Value)'; W = 6.6 },
+  @{ H = 'Відпусток ▲▼'; S = '=Fields!VacationsCount.Value'; E = '=Fields!VacationsCount.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Працівників'; E = '=Fields!EmployeesCount.Value'; W = 3.0; F = 'N0'; A = 'Right' },
+  @{ H = 'Днів усього ▲▼'; S = '=Fields!TotalDays.Value'; E = '=Fields!TotalDays.Value'; W = 3.0; F = 'N0'; A = 'Right' }, @{ H = 'Середня, днів'; E = '=Fields!AvgDays.Value'; W = 3.0; F = 'N1'; A = 'Right' })
 $det = @{ FW = '=IIf(' + $isTot.Substring(1) + ',"Bold","Normal")'; Bg = '=IIf(' + $isTot.Substring(1) + ',"#DCE6F2",IIf(RowNumber(Nothing) Mod 2 = 0,"#F3F6FA","White"))' }
 foreach ($c in $cols) { $c.FW = $det.FW }
 $chart = Chart 'chVacDays' 'DS_Vacations' 0 1.7 25.8 6.8 @{ Title = 'Днів відпусток за типами'; CatInterval = 1; Cat = '=Fields!VacationType.Value'
@@ -382,7 +382,7 @@ $body = (Tb 'Підрозділи за містами' 0 0 7.6 0.7 @{ Size = 11;
 Report '08_Sub_DepartmentsByCity.rdl' $ds $null $body 7 10 21 'White' 'Підзвіт'
 
 # ================================================================ Звіт 7. Аналітика з куба HR_OLAP (MDX, підзвіт, drill-through)
-$mdx = 'SELECT NON EMPTY { [Measures].[Фонд оплати праці], [Measures].[Ковзне середнє ФОП, 3 періоди], [Measures].[Середня зарплата], [Measures].[Кількість працівників] } ON COLUMNS, NON EMPTY [Дата].[Календар].[Рік].Members ON ROWS FROM [Кадри]'
+$mdx = 'SELECT NON EMPTY { [Measures].[Фонд оплати праці], [Measures].[Ковзне середнє ФОП, 3 періоди], [Measures].[Середня зарплата], [Measures].[Кількість працівників] } ON COLUMNS, Filter([Дата].[Календар].[Рік].Members, NOT IsEmpty([Measures].[Фонд оплати праці])) ON ROWS FROM [Кадри]'
 $ds = @(@{ Name = 'DS_Cube'; Src = 'HR_OLAP'; Sql = $mdx
     Fields = 'Year:s:[Дата].[Календар].[Рік].[MEMBER_CAPTION]', 'Payroll:d:[Measures].[Фонд оплати праці]', 'MovAvg:d:[Measures].[Ковзне середнє ФОП, 3 періоди]', 'AvgSalary:d:[Measures].[Середня зарплата]', 'Staff:i:[Measures].[Кількість працівників]' })
 $pr = @(@{ Name = 'YearFrom'; Type = 'Integer'; Prompt = 'Рік з'; Static = (2007..2025 | ForEach-Object { , @($_, "$_") }); Def = '2015' })
@@ -391,14 +391,14 @@ $chart = Chart 'chCube' 'DS_Cube' 0 1.7 16.2 7.2 @{ Title = 'ФОП та ков�
   Series = @(@{ Name = 'ФОП'; Y = '=Sum(Fields!Payroll.Value)/1000000'; Type = 'Column'; Color = '#2F75B5' }, @{ Name = 'Ковзне середнє'; Y = '=Sum(Fields!MovAvg.Value)/1000000'; Type = 'Line'; Color = '#F0A30A' }); ValFmt = 'N0' }
 $sub = '<Subreport Name="srCities"><ReportName>08_Sub_DepartmentsByCity</ReportName><Top>1.7cm</Top><Left>16.6cm</Left><Height>7.2cm</Height><Width>9.2cm</Width><Style><Border><Color>#C9D3E0</Color><Style>Solid</Style></Border></Style></Subreport>'
 $cols = @(
-  @{ H = 'Рік (клік — дашборд) ⇅'; S = '=Fields!Year.Value'; E = '=Fields!Year.Value'; W = 6.0; Drill = @{ Report = '06_HR_Dashboard'; Param = 'Year'; Value = '=CInt(Left(Fields!Year.Value,4))' } },
-  @{ H = 'ФОП, грн ⇅'; S = '=Fields!Payroll.Value'; E = '=Fields!Payroll.Value'; W = 5.0; F = 'N0'; A = 'Right' },
+  @{ H = 'Рік (клік — дашборд) ▲▼'; S = '=Fields!Year.Value'; E = '=Fields!Year.Value'; W = 6.0; Drill = @{ Report = '06_HR_Dashboard'; Param = 'Year'; Value = '=CInt(Left(Fields!Year.Value,4))' } },
+  @{ H = 'ФОП, грн ▲▼'; S = '=Fields!Payroll.Value'; E = '=Fields!Payroll.Value'; W = 5.0; F = 'N0'; A = 'Right' },
   @{ H = 'Ковзне середнє ФОП'; E = '=Fields!MovAvg.Value'; W = 5.0; F = 'N0'; A = 'Right' },
   @{ H = 'Середня зарплата'; E = '=Fields!AvgSalary.Value'; W = 4.6; F = 'N2'; A = 'Right' },
   @{ H = 'Працівників (Distinct Count)'; E = '=Fields!Staff.Value'; W = 5.2; F = 'N0'; A = 'Right' })
 $body = (Title 'Аналітика кадрів з OLAP-куба' 'Джерело: куб HR_OLAP (Analysis Services), MDX-запит; підзвіт — підрозділи за містами; клік по року відкриває дашборд (drill-through)' 25.8) + $chart + $sub +
   (Table 'tblCube' 'DS_Cube' 0 9.3 $cols @{ Filter = $yf })
-Report '07_OLAP_Cube.rdl' $ds $pr $body 20 29.7 21 'White' 'Аналітика з куба'
+Report '07_OLAP_Cube.rdl' $ds $pr $body 17 29.7 21 'White' 'Аналітика з куба'
 
 # ================================================================ Джерела даних і проєкт
 $rdsT = @'

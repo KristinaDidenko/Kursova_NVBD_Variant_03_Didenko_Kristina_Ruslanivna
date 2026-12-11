@@ -107,6 +107,7 @@ static class CubeBuilder
         for (int i = 0; i < 200 && !fin && opt < 30.0; i++)
             ad.DesignAggregations(out opt, out storage, out count, out fin);
         ad.FinalizeDesign();
+        db.Update(UpdateOptions.ExpandFull);   // зберегти згенеровані агрегації на сервері
         Console.WriteLine("Дизайн агрегацій: оптимізація {0:F1} %, агрегацій {1}", opt, count);
     }
 

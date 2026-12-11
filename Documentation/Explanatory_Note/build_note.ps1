@@ -202,8 +202,8 @@ $titleXml = {
     $x += C 'з дисципліни: «Надвеликі бази даних»' 28 $false 240
     $x += C 'на тему: «Розробка інтелектуальної системи аналізу даних для предметної області "Облік кадрів"»' 28 $false 240
     $x += C 'Варіант № 7' 28 $false 1200
-    $x += Para (Run 'Виконала: студентка групи ________' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
-    $x += Para (Run '_ПІБ студента_' $false $false 28) '<w:spacing w:before="0" w:after="240" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
+    $x += Para (Run 'Виконала: студентка групи ____________' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
+    $x += Para (Run '__________________________________' $false $false 28) '<w:spacing w:before="0" w:after="240" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += Para (Run 'Перевірив: доцент кафедри прикладної математики' $false $false 28) '<w:spacing w:before="0" w:after="60" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += Para (Run 'Любінський Б. Б.' $false $false 28) '<w:spacing w:before="0" w:after="2000" w:line="276" w:lineRule="auto"/><w:ind w:left="4536" w:firstLine="0"/><w:jc w:val="left"/>'
     $x += C 'Львів – 2026' 28 $false 0
